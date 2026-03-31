@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+        <title>Ola Airlines | Pioneering the Skies - Wright Brothers Legacy</title>
+
+        <!-- Google Fonts -->
+         <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+         <!-- Font Awesome 6 -->
+          <link rel="stylesheet" href="https://cdnsjs.clodflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+          <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body
+            {
+                background: #f0f5fb;
+                font-family: 'Inter', sans-serif;
+                color: #0a1928;
+                line-height: 1.4;
+                scroll-behavior: smooth;
+            }
+
+            /* Custom Scrollbar */
+            ::-webkit-scrollbar
+            {
+                width: 8px;
+            }
+            ::-webkit-scrollbar-track
+            {
+                background: #e2e8f0;
+            }
+            ::-webkit-scrollbar-thumb
+            {
+                background: #2c6e9e;
+                border-radius: 12px;
+            }
+
+            /* Navbar */
+            .navbar
+            {
+                background: rgba(10, 25, 40, 0.92);
+                backdrop-filter: blur(12px);
+                padding: 1rem 2rem;
+                position: sticky;
+                top: 0;
+                z-index: 100;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            }
+
+            .logo h1
+            {
+                font-family: 'Space Grotesk', monospace;
+                font-weight: 700;
+                font-size: 1.8rem;
+                letter-spacing: -0.5px;
+                background: linear-gradient(135deg, #FFFFFF, #aad0ff);
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+            }
+
+            .logo span
+            {
+                font-size: 0.9rem;
+                display: block;
+                color: #b9d9ff;
+                font-weight: 400;
+                letter-spacing: 1px;
+            }
+
+            .nav-links
+            {
+                display: flex;
+                gap: 2rem;
+                list-style: none;
+            }
+
+            .nav-links a
+            {
+                text-decoration: none;
+                color: #eef4ff;
+                font-weight: 500;
+                transition: 0.2s;
+                font-size: 1rem;
+            }
+
+            .nav-links a:hover
+            {
+                color: #f5c542;
+                border-bottom: 2px solid #f5c542;
+                padding-bottom: 4px;
+            }
+
+            /* Hero Section */
+            .hero
+            {
+                background: linear-gradient(107deg, #0b2b3b 0%, #09212e 100%), url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+                background-blend-mode: overlay;
+                background-size: cover;
+                background-position: center 30%;
+                padding: 5rem 2rem;
+                text-align: center;
+                color: white;
+            }
+
+            .hero-content h2
+            {
+                font-size: 3.2rem;
+                font-weight: 800;
+                letter-spacing: -1px;
+            }
+
+            .hero-content p
+            {
+                font-size: 1.3rem;
+                margin: 1rem auto;
+                max-width: 700px;
+                opacity: 0.9;
+            }
+
+            .btn-group
+            {
+                margin-top: 2rem;
+            }
+
+            .btn
+            {
+                display: inline-block;
+                background: #f5c542;
+                color: #0a1928;
+                padding: 0.8rem 1.8rem;
+                border-radius: 40px;
+                font-weight: 700;
+                text-decoration: none;
+                margin: 0 0.5rem;
+                transition: 0.2s;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            }
+
+            .btn-outline
+            {
+                background: transparent;
+                border: 2px solid #f5c542;
+                color: #f5c542;
+            }
+
+            .btn-outline:hover
+            {
+                background: #f5c542;
+                color: #0a1928;
+            }
+
+            .btn:hover
+            {
+                transform: translate(-3px);
+                background: #ffd966;
+            }
+
+            /* Container */
+            .container
+            {
+                max-width: 1280px;
+                margin: 0 auto;
+                padding: 3rem 2rem;
+            }
+
+            .section-title
+            {
+                font-size: 2.2rem;
+                font-weight: 700;
+                margin-bottom: 2rem;
+                border-left: 6px solid #f5c542;
+                padding-left: 1.2rem;
+                color: #0a2e42;
+            }
+
+            /* Documents Grid */
+            .doc-grid
+            {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 2rem;
+            }
+
+            .doc-card
+            {
+                background: white;
+                border-radius: 28px;
+                padding: 1.8rem;
+                box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+                transition: all 0.25s ease;
+                border: 1px solid rgba(0, 0, 0, 0.05);        
+            }
+
+            .doc-card:hover
+            {
+                transform: translateY(-6px);
+                box-shadow: 0 22px 32px rgba(0, 0, 0, 0.1);
+            }
+
+            .doc-icon
+            {
+                font-size: 2.8rem;
+                color: #2c6e9e;
+                margin-bottom: 1rem;
+            }
+
+            .doc-card h3
+            {
+                font-size: 1.6rem;
+                margin-bottom: 0.75rem;
+            }
+
+            .doc-card p
+            {
+                color: #2c3e4e;
+                margin-bottom: 1.2rem;
+                font-weight: 400;
+            }
+
+            .badge
+            {
+                background: #eef2f7;
+                padding: 0.25rem 0.9rem;
+                border-radius: 50px;
+                font-size: 0.75rem;
+                font-weight: 600;
+                color: #1f6392;
+                display: inline-block;
+            }
+
+            .read-btn
+            {
+                background: none;
+                border: 1px solid #cbbde9;
+                padding: 0.5rem 1.2rem;
+                border-radius: 30px;
+                font-weight: 600;
+                margin-top: 1rem;
+                cursor: pointer;
+                transition: 0.2s;
+                font-family: inherit;
+            }
+
+            .read-btn:hover
+            {
+                background: #0a2e42;
+                color: white;
+                border-radius: #0a2e42;
+            }
+
+            /* Quiz Section */
+            .quiz-area
+            {
+                background: #ffffff;
+                border-radius: 2rem;
+                padding: 2rem;
+                box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);        
+            }
+
+            .quiz-question
+            {
+                background: #f8fafc;
+                border-radius: 1.5rem;
+                padding: 1.5rem;
+                margin-bottom: 2rem;
+                border-left: 5px solid #f5c542;
+            }
+
+            .quiz-question p
+            {
+                font-weight: 700;
+                font-size: 1.25rem;
+                margin-bottom: 1rem;
+            }
+
+            .quiz-option
+            {
+                display: block;
+                margin: 0.6rem 0;
+                padding: 0.6rem 0.8rem;
+                background: #f1f5f9;
+                border-radius: 60px;
+                cursor: pointer;
+                transition: 0.1s;    
+            }
+
+            .quiz-option:hover
+            {
+                background: #e2eaf1;
+            }
+
+            input[type="radio"]
+            {
+                margin-right: 12px;
+                accent-color: #f5c542;
+                transform: scale(1.1);
+            }
+
+            .quiz-feedback
+            {
+                margin-top: 0.8rem;
+                font-size: 0.9rem;
+                font-weight: 500;
+            }
+
+            .correct-fb
+            {
+                color: #1f8a4c;
+            }
+
+            .wrong-fb
+            {
+                color: #c23b22;
+            }
+
+            .quiz-submit
+            {
+                background: #0f3b54;
+                border: none;
+                color: white;
+                padding: 0.8rem 2rem;
+                font-weight: bold;
+                border-radius: 40px;
+                font-size: 1rem;
+                margin-top: 0.5rem;
+                cursor: pointer;
+                transition: 0.2s;
+            }
+
+            .quiz-submit:hover
+            {
+                background: #f5c542;
+                color: #0a1928;
+            }
+
+            .score-area
+            {
+                margin-top: 2rem;
+                font-size: 1.3rem;
+                font-weight: 700;
+                background: #eef2ff;
+                padding: 1rem;
+                border-radius: 60px;
+                text-align: center;
+            }
+
+            /* Student Journey Card */
+            .student-card
+            {
+                background: linear-gradient(120deg, #ffffff, #f4f9fe);
+                border-radius: 2rem;
+                padding: 2rem;
+                display: flex;
+                gap: 2rem;
+                flex-wrap: wrap;
+                align-items: center;
+                box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+                margin-top: 1rem;
+                border: 1px solid #dce7f0;
+            }
+
+            .student-icon
+            {
+                font-size: 4rem;
+                background: #e9f2f9;
+                width: 100px;
+                height: 100px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                color: #1a587e;
+            }
+
+            .student-text h3
+            {
+                font-size: 1.8rem;
+                font-weight: 700;
+                margin-bottom: 0.5rem;
+            }
+
+            .student-text p
+            {
+                font-size: 1.15rem;
+                line-height: 1.5;
+                max-width: 700px;
+            }
+
+            /* Footer */
+            footer
+            {
+                background: #05161f;
+                color: #b8d0e0;
+                text-align: center;
+                padding: 2rem;
+                font-size: 0.9rem;
+                margin: 3rem;
+            }
+
+            /* Modal for Documents */
+            .modal
+            {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.08);
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+            }
+
+            .modal-content
+            {
+                background: white;
+                max-width: 600px;
+                width: 90px;
+                border-radius: 32px;
+                padding: 2rem;
+                position: relative;
+                font-family: 'Inter', monospace;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.03);
+            }
+
+            .modal-content .close-modal
+            {
+                position: absolute;
+                top: 16px;
+                right: 22px;
+                font-size: 28px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+            .modal-body
+            {
+                margin-top: 1rem;
+                max-height: 60vh;
+                overflow-y: auto;
+                padding-right: 8px;
+            }
+
+            /* Responsive */
+            @media (max-width:760px)
+            {
+                .navbar
+                {
+                    flex-direction: column;
+                    gap: 1rem;
+                }
+                .hero-content h2
+                {
+                    font-size: 2.2rem;
+                }
+                .section-title
+                {
+                    font-size: 1.8rem;
+                }
+                .student-card
+                {
+                    flex-direction: column;
+                    text-align: center;
+                }
+                .student-text p
+                {
+                    text-align: center;
+                }
+            }
+          </style>
+    </head>
+    <body>
+
+        <!-- Navigation Bar -->
+         <nav class="navbar">
+            <div class="logo">
+                <h1>OLA AIRLINES</h1>
+                <span>where horizons expand</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active" data-section="home">Home</a></li>
+                <li><a href="#" data-section="documents">Wright Archives</a></li>
+                <li><a href="#" data-section="quiz">Aero Quiz</a></li>
+                <li><a href="#" data-section="journey">My Journey</a></li>
+            </ul>
+         </nav>
+
+         <!-- Hero Section -->
+          <section id="home" class="hero">
+            <div class="hero-content">
+                <h2>Pioneering the skies since 1903</h2>
+                <p>Discover the legacy of the Wright Brothers, interactive quizzes and exclusive aviation documents.<br>Ola Airlines - heritage meets innovation.</p>
+                <div class="btn-group">
+                    <a href="#" class="btn" data-nav-quiz>Test your knowledge</a>
+                    <a href="#" class="btn btn-outline" data-nav-docs>Wright manuscripts</a>
+                </div>
+            </div>
+          </section>
+
+          <main>
+            <!-- Documents Section - Wright Brothers -->
+             <section id="documents" class="container">
+                <h2 class="section-title"><i class="fas fa-scroll"></i>Wright Brothers' Documents (English)</h2>
+                <div class="doc-grid" id="documentsGrid">
+                    <!-- Documents will be injected here by JavaScript -->
+                </div>
+             </section>
+
+             <!-- Quiz Section -->
+              <section id="quiz" class="container">
+                <h2 class="section-title"><i class="fas-fa-question-circle"></i>Aviation Knowledge Quiz</h2>
+                <div class="quiz-area" id="quizArea">
+                    <!-- Quiz will be injected here by JavaScript -->
+                </div>
+              </section>
+
+              <!-- Student Journey Section (Parcours) -->
+               <section id="journey" class="container">
+                <h2 class="section-title"><i class="fas-fa-user-astronaut"></i>My Aeronautical Journey</h2>
+                <div class="student-card">
+                    <div class="student-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="student-text">
+                        <h3>Rubinel / Ola Airlines Passion</h3>
+                        <p><strong>Je suis étudiant en classes préparatoires aux études d'ingénieurs à l'INSPEI (UNSTIM)</strong>et passioné de l'aéronautique et tout ce qui concerne l'espace et l'univers.</p>
+                        <p>Cette plateforme est dédiée à l'esprit d'innovation des frères Wright et à la transmission des connaissances aéronautiques. Embarquez avec moi vers l'infini !</p>
+                        <div style="margin-top: 12px;">
+                            <i class="fas fa-plane-departure"></i>
+                            "The desire to fly is an idea handed down to us by our ancestors." - Wright Brothers
+                        </div>
+                    </div>
+                </div>
+               </section>
+          </main>
+
+          <!-- Footer -->
+           <footer>
+            <p>@ 2025 Ola Airlines - Inspired by the Wright Brothers' first flight | Educational Hub for future aerospace engineers</p>
+            <p style="margin-top: 8px;">All documents and quizzes are original excerpts based on Wright brothers' legacy.</p>
+           </footer>
+
+           <!-- Modal for Documents Preview -->
+            <div id="docModal" class="modal">
+                <div class="modal-content">
+                    <span class="close-modal">&times;</span>
+                    <h3 id="modalTitle"></h3>
+                    <div class="modal-body" id="modalBody">
+                        <p>Loading content...</p>
+                    </div>
+                </div>
+            </div>
+            <script>
+                // Wright Brothers Documents Data
+                const documentsData = [
+                    {
+                        title: "The Wright Experience: 1903 Flyer",
+                        excerpt: "Orville and Wilbur Wright's notebook sketches and the first powered flight at Kitty Hawk, NC",
+                        fullText: "On December 17, 1903, the Wright Flyer made the first sustained, controlled powered flight. The machine flew 120 feet in 12 seconds. Our systematic approach to aerodynamics-wing warping, three-axis control-changed the world. 'We were lucky enough to be in the right place with the right persistence.' - Wilbur Wright.",
+                        icon: "fa-file-alt"
+                    },
+                    {
+                        title: "Letter to Octave Chanute (1900)",
+                        excerpt: "Correspondence revealing their gilder experiments and lift calculations.",
+                        fullText: "Dear Chanute, We have conducted over 100 glider flights in the dunes. Our tables of lift and drag are showing discrepancies with Lilienthal's data. We suspect cambered surfaces might perform better. We are building a new wind tunnel to refine our coefficients. Sincerely, Wilbur Wright. (Excerpt from the original archives)",
+                        icon: "fa-envelope"
+                    },
+                    {
+                        title: "Patent Application - Flying Machine",
+                        excerpt: "US Patent #821,393 for a novel flying machine with steering mechanisms.",
+                        fullText: "The invention consists of a combination of means for simultaneously adjusting the relative positions of the lateral margins of the aeroplanes and for turning the machine laterally and longitudinally. This system of 'wing warping' gave pilots roll control and enabled  true controlled flight. Filed March 23, 1903.",
+                        icon: "fa-file-invoice"
+                    },
+                    {
+                        title: "Diary Entry: December 17, 1903",
+                        excerpt: "Orville Wright's personal log: 'The machine lifted quickly...'",
+                        fullText: "After a few attemps, at 10:35 AM the machine lifted, flew steadily for 12 seconds, landing 120 feet from the starting point. Wilbur ran alongside. It was the first time in history that a heavier-than-air machine had made a free, controlled, sustained flight. This day shall remain immoral in the annals of aviation.",
+                        icon: "fa-book-open"
+                    }
+                ];
+
+                // Quiz Questions
+                const quizQuestions = [
+                    {
+                        text:"What was the duration of the first powered flight by the Wright Brothers (Dec 17, 1903)?",
+                        options: ["8 seconds", "12 seconds", "59 seconds", "3 minutes"],
+                        correct:1
+                    },
+                    {
+                        text: "Where did the Wright Brothers achieve their first successful flight?",
+                        options: ["Dayton, Ohio", "Kitty Hawk, North Carolina", "Paris, France", "London, England"],
+                        correct:1
+                    },
+                    {
+                        text: "Which control system did the Wright Brothers invent to manage roll (lateral balance)?",
+                        options: ["Ailerons", "Rudder", "Wing warping", "Elevator"],
+                        correct:2
+                    },
+                    {
+                        text: "In which year was the Wright Flyer III built, considered the first practical aircraft?",
+                        options: ["1903", "1905", "1908", "1910"],
+                        correct:1
+                    },
+                    {
+                        text: "What was the name of the wind tunnel built by the Wright Brothers to test airfoils?",
+                        options: ["Wright Wind Tunnel", "Kitty Hawk Balance", "Aerodynamic Bench", "The Wright Experimental Box"],
+                        correct:0
+                    }
+                ];
+                // Quiz state
+                let userAnswers = new Array(quizQuestions.length).fill(null);
+                let quizSubmitted = False;
+
+                // Render Documents
+                function renderDocuments()
+                {
+                    const grid = document.getElementById("documentsGrid");
+                    if (!grid) return;
+                    grid.innerHTML = "";
+
+                    documentsData.forEach((doc, idx) => {
+                        const card = document.createElement("div");
+                        card.className = "doc-card";
+                        card.innerHTML = `
+                        <div class="doc-icon"><i class="fas ${doc.icon}"></i></div>
+                        <h3>${doc.title}</h3>
+                        <p>${doc.excerpt}</p>
+                        <span class="badge"><i class="fas fa-language"></i> English | Wright Archives</span>
+                        <div style="margin-top: 1rem;">
+                            <button class="read-btn" data-docidx="${idx}">Read full document <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                        `;
+                        grid.appenChild(card);
+                    });
+
+                    // Add event listeners to all read buttons
+                    document.querySelectorAll(".read-btn").forEach(btn => {
+                        btn.addEventListener("click", (e) => {
+                            const idx = parseInt(btn.getAttribute("data-docidx"));
+                            showModal(idx);
+                        });
+                    });
+                }
+
+                // Show Modal with Document Content
+                function showModal(docIndex) 
+                {
+                    const modal = document.getElementById("docModal");
+                    const modalTitle = document.getElementById("modalTitle");
+                    const modalBody = document.getElementById("modalBody");
+                    const doc = documentsData[docIndex];
+                    modalTitle.innerText = doc.title;
+                    modalBody.innerHTML = `<p style="font-weight:500;">${doc.fullText}</p><br/><hr/><small>Source: The Wright Brothers' archives - Ola Airlines educationnal collection.</small>`;
+                    modal.style.display = "flex";
+                }
+
+                // Render Quiz
+                function renderQuiz()
+                {
+                    const quizContainer = document.getElementById("quizArea");
+                    if (!quizContainer) return;
+
+                    let html = `<div class="quiz-questions-wrapper">`;
+                    
+                    quizQuestions.forEach((q, qIndex) =>{
+                        const selecteVal = userAnswers[qIndex] !== null ? userAnswers[qIndex] : -1;
+                        html += `
+                            <div class="quiz-question" data-qidx="${qIndex}">
+                                <p>${qIndex + 1}. ${q.text}</p>
+                                <div class="options-area">
+                        `;
+
+                        q.options.forEach((opt, optIdx) => {
+                            const isChecked = (selectedVal == optIdx);
+                            html += `
+                                <label class="quiz-option">
+                                    <input type="radio" name="q${qIndex}" value="${optIdx}" ${isChecked ? 'checked' : ''} ${quizSubmitted ? 'disabled' : ''}>
+                                    ${opt}
+                                </label>
+                            `;
+                        });
+                    
+
+                    html += `</div><div class="quiz-feedback" id="fb-${qIndex}"></div></div>`;
+                });
+
+                html += `</div>`;
+
+                if (!quizSubmitted) {
+                    html += `<button class="quiz-submit" id="sunmitQuizBtn">Submit Quiz and Get Score</button>`;
+                } else {
+                    const score = calculateScore();
+                    html += `<div class="score-area"> Your score: ${score} / ${quizQuestions.length} </div>`;
+                    html += `<button class="quiz-submit" id="resetQuizBtn" style="background:#6c757d;"> Retake Quiz</button>`; 
+                }
+
+                quizContainer.innerHTML = html;
+
+                // Attach event listeners if quiz not submitted
+                if (!quizSubmitted) {
+                    for (let i = 0; i < quizQuestions.length; i++) {
+                        const radios = document.querySelectorAll(`input[name="q${i}"]`);
+                        radios.forEach(radio => {
+                            radio.addEventListener('change', (e) => {
+                                userAnswers[i] = parseInt(e.target.value);
+                                const fbDiv = Document.getElementById(`fb-${i}`);
+                                if (fbDiv) fbDiv.innerHTML = "";
+                            });
+                        });
+                    }
+                    const submitBtn = document.getElementById("submitQuizBtn");
+                    if (submitBtn) submitBtn.addEventListener("click", evaluateQuiz);
+                } else {
+                    const resetBtn = document.getElementById("resetQuizBtn");
+                    if (resetBtn) resetBtn.addEventListener("click", resetQuiz);
+                }
+            }
+
+            // Evaluate Quiz
+            function evaluateQuiz() {
+                let allAnswered = true;
+
+                for (let i = 0; i < quizQuestions.length; i++) {
+                    if (userAnswers[i] === null) {
+                        allAnswered = false;
+                        const fbDiv = document.getElementById(`fb-${i}`);
+                        if (fbDiv) fbDiv.innerHTML = `<span class="wrong-fb"> Please answer this question.</span>`;
+                    } else {
+                        const fbDiv = document.getElementById(`fb-${i}`);
+                        const isCorrect = (userAnswers[i] === quizQuestions[i].coorect);
+                        if (fbDiv) {
+                            fbDiv.innerHTML = isCorrect ?
+                            `<span class="correct-fb"> Correct!</span>`
+                            `<span class="wrong-fb"> Incorrect. Correct answer: ${quizQuestions[i].options[quizQuestions[i].correct]}</span>`;
+                        }
+                    }
+                }
+
+                if (allAnswered) return;
+
+                quizSubmitted = true;
+                renderQuiz();
+            }
+
+            // Calculate Score
+            function calculateScore() {
+                let score = 0;
+                for (let i = 0; i < quizQuestions.length; i++) {
+                    if (userAnswers[i] !== null && userAnswers[i] === quizQuestions[i].correct) {
+                        score++;
+                    }
+                }
+                return score;
+            }
+
+            // Reset Quiz
+            function resetQuiz() {
+                userAnswers = new Array(quizQuestions.length).fill(null);
+                quizSubmitted = false;
+                renderQuiz();
+            }
+
+            // Navigation - Smooth Scroll
+            function showSection(sectionId) {
+                const target = document.getElementById(sectionId);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else if (sectionId == 'home') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }
+
+            // Attach Navigation Events
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e;preventDefault();
+                    const section = link.getAttribute('data-section');
+                    showSection(section);
+                });
+            });
+
+            // Hero buttons navigation
+            const quizNavBtn = document.querySelector('[data-nav-quiz]');
+            const docsNavBtn = document.querySelector('[data-nav-docs]');
+            if (quizNvBtn) {
+                quizNavBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showSection('quiz');
+                });
+            }
+            if (docsNavBtn) {
+                docsNavBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showSection('documents');
+                });
+            }
+
+            // Modal close logic
+            const modal = document.getElementById("docModal");
+            const closeSpan = document.querySelector(".close-modal");
+            if (closeSpan) {
+                closeSpan.addEventListener("click", () => {
+                    modal.style.display = "none";
+                });
+            }
+
+            window.addEventListener("click", (e) => {
+                if (e.target === modal) modal.style.display = "none";
+            });
+
+            // Initialize everything
+            renderDocuments();
+            renderQuiz();
+            </script>
+    </body>
+</html>
